@@ -1,4 +1,3 @@
-import {TempoPanel} from './components/TempoPanel'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity,
@@ -41,6 +40,7 @@ import type { Series } from './engine/series'
 import type { Action, Champion, Match, Role, Side } from './engine'
 import { RadarChart } from './components/RadarChart'
 import { AdvantageCurve } from './components/AdvantageCurve'
+import { TempoPanel } from './components/TempoPanel'
 import './styles.css'
 
 type SeriesFormat = 3 | 5
@@ -160,6 +160,23 @@ export default function App() {
       const parsed = parseGrid(jsonInput)
       setImportedMatches(parsed)
       setImportSource('Pasted GRID / JSONL Feed')
+      setImportWarnings(parsed.flatMap((m) => m.warnings))
+      if (parsed[0]) setSelectedScoutTeam(parsed[0].blue)
+    } catch (err) {
+      setImportError((err as Error).message)
+    }
+  }
+
+  const handleLoadGridDemo = async () => {
+    setImportError(null)
+    setImportWarnings([])
+    try {
+      const res = await fetch('./synthetic-grid.json')
+      if (!res.ok) throw Error(`Failed to load sample GRID feed (${res.status})`)
+      const text = await res.text()
+      const parsed = parseGrid(text)
+      setImportedMatches(parsed)
+      setImportSource('Bundled Synthetic GRID Telemetry Feed (synthetic-grid.json)')
       setImportWarnings(parsed.flatMap((m) => m.warnings))
       if (parsed[0]) setSelectedScoutTeam(parsed[0].blue)
     } catch (err) {
@@ -561,6 +578,7 @@ export default function App() {
                         </span>
                       ))}
                     </div>
+                    <TempoPanel tempo={activeScoutReport.tempo} />
                   </div>
 
                   <div className="sample-list">
@@ -612,6 +630,13 @@ export default function App() {
                         onClick={() => fileInputRef.current?.click()}
                       >
                         <Upload size={13} /> Choose GRID File
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-gold"
+                        onClick={() => void handleLoadGridDemo()}
+                      >
+                        Load Sample GRID JSON
                       </button>
                       <button
                         type="button"
@@ -674,6 +699,7 @@ export default function App() {
                           </span>
                         ))}
                       </div>
+                      <TempoPanel tempo={prof.tempo} />
                     </div>
                   ))}
                 </div>
