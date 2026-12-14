@@ -1,0 +1,245 @@
+{
+  "seriesState": {
+    "teams": [
+      {
+        "id": "a",
+        "name": "Synthetic Coast"
+      },
+      {
+        "id": "b",
+        "name": "Synthetic Ridge"
+      }
+    ],
+    "games": [
+      {
+        "id": "g1",
+        "name": "Synthetic Pro Series Sample · Macro drill",
+        "teams": [
+          {
+            "id": "a",
+            "side": "blue",
+            "won": true,
+            "objectives": [
+              {
+                "type": "killDragon",
+                "count": 3
+              },
+              {
+                "type": "killRiftHerald",
+                "count": 1
+              },
+              {
+                "type": "killVoidGrub",
+                "count": 1
+              },
+              {
+                "type": "killBaron",
+                "count": 1
+              },
+              {
+                "type": "firstTower",
+                "count": 1
+              }
+            ],
+            "earlyJunglePath": "bot"
+          },
+          {
+            "id": "b",
+            "side": "red",
+            "won": false,
+            "objectives": {
+              "dragon": 1,
+              "herald": 0,
+              "grubs": 2,
+              "baron": 1,
+              "firstTower": 0
+            },
+            "earlyJunglePath": "top"
+          }
+        ],
+        "draftActions": [
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "rumble"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "aurora"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "kalista"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "neeko"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "skarner"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "yone"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "vi"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "azir"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "xayah"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "ahri"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "kaisa"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "rakan"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "ornn"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "poppy"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "leona"
+            }
+          },
+          {
+            "type": "ban",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "alistar"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "sejuani"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "camille"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "a"
+            },
+            "draftable": {
+              "name": "nautilus"
+            }
+          },
+          {
+            "type": "pick",
+            "drafter": {
+              "id": "b"
+            },
+            "draftable": {
+              "name": "ksante"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
